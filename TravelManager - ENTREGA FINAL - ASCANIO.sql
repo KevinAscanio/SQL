@@ -53,6 +53,8 @@ INSERT INTO destinos (pais, ciudad) VALUES
 
 SELECT * FROM destinos;
 
+CREATE VIEW view_paises_con_cobertura AS SELECT DISTINCT pais FROM travelmanager.destinos;
+
 CREATE TABLE IF NOT EXISTS contrataciones (
 
 id_pasajero INT,
@@ -77,6 +79,10 @@ INSERT INTO contrataciones (id_pasajero, id_cobertura, id_destino) VALUES
 SELECT * FROM contrataciones;
 
 CREATE VIEW view_clientes AS SELECT nombre, apellido FROM travelmanager.pasajeros;
+
+CREATE VIEW view_pasajeros_mayores_30 AS SELECT id_pasajero, nombre, apellido, edad 
+FROM travelmanager.pasajeros
+WHERE edad > 30;
 
 SELECT * FROM view_clientes;
 
@@ -219,4 +225,13 @@ DELIMITER ;
 
 CALL insertar_contratacion(8, 3, 5);
 
+
+CREATE VIEW view_coberturas_mas_populares AS
+SELECT 
+    co.nombre_cobertura,
+    COUNT(*) AS total_contrataciones
+FROM contrataciones c
+INNER JOIN coberturas co ON c.id_cobertura = co.id_cobertura
+GROUP BY co.nombre_cobertura
+ORDER BY total_contrataciones DESC;
 
